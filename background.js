@@ -1,10 +1,36 @@
-// Background service worker for the extension
-chrome.action.onClicked.addListener((tab) => {
-  // Send a message to the content script to toggle the overlay
-  chrome.tabs.sendMessage(tab.id, { action: "toggleOverlay" });
+importScripts("shared.js");
+
+const { DEFAULT_SETTINGS, SETTINGS_KEY } = globalThis.KeyboardNavOverlayShared;
+
+chrome.runtime.onInstalled.addListener(async () => {
+  try {
+    const stored = await chrome.storage.sync.get(SETTINGS_KEY);
+
+    if (!stored[SETTINGS_KEY]) {
+      await chrome.storage.sync.set({ [SETTINGS_KEY]: DEFAULT_SETTINGS });
+    }
+  } catch (error) {
+    console.warn("Keyboard Navigation Overlay failed to initialize defaults.", error);
+  }
 });
 
-// Listen for installation
-chrome.runtime.onInstalled.addListener(() => {
-  console.log("Keyboard Navigation Overlay installed");
+chrome.commands.onCommand.addListener(async (command) => {
+  if (command !== "toggle-overlay") {
+    return;
+  }
+
+  try {
+    const [tab] = await chrome.tabs.query({
+      active: true,
+      lastFocusedWindow: true,
+    });
+
+    if (!tab?.id) {
+      return;
+    }
+
+    await chrome.tabs.sendMessage(tab.id, { action: "toggleOverlay" });
+  } catch (error) {
+    console.warn("Keyboard Navigation Overlay could not toggle the current tab.", error);
+  }
 });

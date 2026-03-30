@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Keyboard Navigation Overlay</title>
+    <link rel="stylesheet" href="popup.css">
+  </head>
+  <body>
+    <main class="popup">
+      <header class="popup__hero">
+        <p class="popup__eyebrow">Keyboard Navigation Overlay</p>
+        <h1>Page controls</h1>
+        <p id="page-status">Checking the current tab...</p>
+      </header>
+
+      <section class="popup__card popup__actions">
+        <button id="toggle-overlay" class="popup__button popup__button--primary" type="button">
+          Toggle overlay
+        </button>
+        <button id="rescan-page" class="popup__button" type="button">
+          Refresh targets
+        </button>
+      </section>
+
+      <section class="popup__card popup__settings">
+        <label class="popup__field">
+          <span>Theme</span>
+          <select id="theme">
+            <option value="system">System</option>
+            <option value="light">Light</option>
+            <option value="dark">Dark</option>
+          </select>
+        </label>
+
+        <label class="popup__field">
+          <span>Overlay opacity</span>
+          <div class="popup__range-row">
+            <input id="opacity" type="range" min="70" max="100" step="1" value="92">
+            <output id="opacity-value" for="opacity">92%</output>
+          </div>
+        </label>
+
+        <label class="popup__checkbox">
+          <input id="show-hints" type="checkbox" checked>
+          <span>Show shortcut hints in the overlay</span>
+        </label>
+      </section>
+
+      <section class="popup__card">
+        <p class="popup__section-title">Shortcuts</p>
+        <dl class="popup__shortcuts">
+          <div>
+            <dt>?</dt>
+            <dd>Toggle the overlay on the page</dd>
+          </div>
+          <div>
+            <dt>Tab / Shift+Tab</dt>
+            <dd>Move between focus targets</dd>
+          </div>
+          <div>
+            <dt>J / K</dt>
+            <dd>Move next or previous</dd>
+          </div>
+          <div>
+            <dt>Enter / L</dt>
+            <dd>Activate the current target</dd>
+          </div>
+          <div>
+            <dt>Alt+Shift+K</dt>
+            <dd>Toggle from anywhere in Chrome</dd>
+          </div>
+        </dl>
+      </section>
+
+      <p id="page-support" class="popup__support" hidden>
+        This page does not accept content scripts, so live controls are unavailable here.
+      </p>
+    </main>
+
+    <script src="shared.js"></script>
+    <script src="popup.js"></script>
+  </body>
+</html>
