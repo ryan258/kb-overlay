@@ -2,6 +2,13 @@
 
 Keyboard Navigation Overlay is a Manifest V3 Chrome extension that adds a keyboard-first navigation panel to any standard web page.
 
+## Canonical project
+
+This is the maintained successor to `keyboard-nav-overlay` and
+`keyboard-nav-overlay-94bf7e`. Their original source remains in their archive
+folders. Use only this extension at runtime; Chrome settings from another
+unpacked extension ID do not transfer automatically.
+
 ## Features
 
 - Toggle an on-page overlay with `?`
